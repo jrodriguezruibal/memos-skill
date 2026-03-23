@@ -1,6 +1,6 @@
 # Memos API Skill
 
-A universal Agent Skill for interacting with [Memos](https://usememos.com) API. Compatible with OpenCode, Claude Code, and any AI agent that supports the [Agent Skills specification](https://agentskills.io/specification).
+A universal Agent Skill for interacting with [Memos](https://usememos.com) API. Compatible with OpenCode, Claude Code, Hermes Agent, and any AI agent that supports the [Agent Skills specification](https://agentskills.io/specification).
 
 ## What is Memos?
 
@@ -37,6 +37,45 @@ cp -r memos-skill .claude/skills/memos
 # Global configuration
 mkdir -p ~/.claude/skills
 cp -r memos-skill ~/.claude/skills/memos
+```
+
+### For Hermes Agent
+
+Hermes Agent by [Nous Research](https://nousresearch.com) supports the Agent Skills specification natively.
+
+**Option 1: Install from GitHub**
+
+```bash
+hermes skills install github:jrodriguezruibal/memos-skill
+```
+
+**Option 2: Manual Installation**
+
+```bash
+# Clone the repository
+git clone https://github.com/jrodriguezruibal/memos-skill.git
+
+# Copy to Hermes skills directory
+mkdir -p ~/.hermes/skills/api
+cp -r memos-skill ~/.hermes/skills/api/memos
+```
+
+**Using as a slash command:**
+
+Once installed, use the skill in any Hermes conversation:
+
+```
+/memos help me create a new note
+/memos list all my public memos
+```
+
+**Environment Variables:**
+
+Set your Memos credentials in `~/.hermes/.env`:
+
+```bash
+MEMOS_URL=http://localhost:5230
+MEMOS_TOKEN=your-personal-access-token
 ```
 
 ### For Other Agents
@@ -135,6 +174,9 @@ skills-ref validate ./memos-skill
 - [Memos API Reference](https://usememos.com/docs/api)
 - [Agent Skills Specification](https://agentskills.io/specification)
 - [Memos GitHub](https://github.com/usememos/memos)
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) - AI agent by Nous Research
+- [OpenCode](https://opencode.ai) - Open source AI coding agent
+- [Claude Code](https://claude.ai/code) - Anthropic's coding agent
 
 ## License
 
